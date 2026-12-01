@@ -3,6 +3,7 @@ package com.example.calculatorapp.ui.theme
 import android.os.Build
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.MotionScheme
 import androidx.compose.material3.Shapes
 import androidx.compose.material3.Typography
 import androidx.compose.material3.darkColorScheme
@@ -56,10 +57,11 @@ fun CalculatorTheme(
     val scheme = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
         if (dark) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
     } else if (dark) DarkColors else LightColors
-    MaterialTheme(
+MaterialTheme(
         colorScheme = scheme,
         shapes = ExpressiveShapes,
         typography = ExpressiveTypography,
+        motionScheme = MotionScheme.expressive(),
         content = content,
     )
 }
